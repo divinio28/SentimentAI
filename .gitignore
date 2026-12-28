@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environnements virtuels
+.venv/
+venv/
+env/
+
+# Secrets et configuration locale
+.env
+.env.*
+*.pem
+*.key
+
+# Poids et caches de modèles
+*.bin
+*.safetensors
+*.h5
+*.onnx
+.cache/
+models/
+
+# Gradio
+.gradio/
+
+# Rapports d'évaluation générés localement
+reports/
+
+# Systèmes et éditeurs
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+*.tmp

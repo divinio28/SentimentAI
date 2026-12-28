@@ -1,0 +1,9 @@
+gradio==6.34.0
+transformers==5.27.1
+# ZeroGPU (Hugging Face Spaces) prend en charge torch 2.8 à 2.13.
+torch==2.13.0
+# Tous deux nécessaires pour lire sentencepiece.bpe.model, seul fichier de vocabulaire du modèle.
+sentencepiece==0.2.3
+protobuf==7.37.1
+# Décorateur ZeroGPU, sans effet en dehors de Hugging Face Spaces.
+spaces

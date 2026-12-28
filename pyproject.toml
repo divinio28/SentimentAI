@@ -1,0 +1,16 @@
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+# Les textes français et les emojis contiennent des caractères « ambigus » voulus.
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers -m 'not integration'"
+markers = [
+    "integration: tests sur le vrai modèle, téléchargé depuis Hugging Face (environ 1,1 Go)",
+]
