@@ -24,6 +24,7 @@ Projet final de Master 1 Informatique.
 Pour un texte donné, SentimentAI renvoie une classe (`negative`, `neutral` ou `positive`), un score
 de confiance et la probabilité de chaque classe. Tous les résultats proviennent d'un modèle
 Transformer préentraîné ; aucune règle conditionnelle ne le remplace.
+
 ## Démarrage rapide
 
 **Dans le navigateur, sans rien installer** (compte GitHub nécessaire) :
@@ -72,13 +73,14 @@ transforme les scores de sortie en probabilités. Les détails sont dans
 | SentencePiece, Protobuf | Lecture du vocabulaire du modèle |
 | Gradio | Interface web et API |
 | pytest, Ruff | Tests et qualité du code |
-| GitHub Actions | Intégration continue |
+| Docker | Image de l'application |
+| GitHub Actions | Intégration continue et déploiement |
 | Hugging Face Spaces | Hébergement |
 
 ## Architecture
 
 ```
-sentiment-ai/
+SentimentAI/
 ├── app.py                  Point d'entrée : charge le modèle une fois, lance Gradio
 ├── config.py               Paramètres et variables d'environnement
 ├── src/
@@ -209,6 +211,9 @@ Les tests hors ligne utilisent un mock et un XLM-RoBERTa miniature aux poids al�
 vérifient la mécanique, pas la qualité des prédictions. Les tests d'intégration chargent le vrai
 modèle et comparent un score à celui que publient ses auteurs.
 
+La CI exécute ces contrôles, puis construit l'image Docker, la démarre et vérifie que la page
+répond.
+
 ## Évaluation
 
 ```bash
@@ -229,8 +234,14 @@ L'analyse de ces résultats et les scores publiés par les auteurs figurent dans
 
 ## Déploiement
 
-Le dépôt est prêt pour Hugging Face Spaces avec le SDK Gradio. La procédure, y compris les
-conditions liées au type de compte, est décrite dans [docs/deployment.md](docs/deployment.md).
+Le workflow [deploy.yml](.github/workflows/deploy.yml), lancé à la main depuis l'onglet **Actions**,
+envoie le dépôt vers un Space Hugging Face. Il demande le secret `HF_TOKEN` et la variable
+`HF_SPACE`. La procédure, y compris les conditions liées au type de compte, est décrite dans
+[docs/deployment.md](docs/deployment.md).
+
+## Contribuer
+
+La marche à suivre (fork, branche, tests, pull request) est dans [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Limites du modèle
 

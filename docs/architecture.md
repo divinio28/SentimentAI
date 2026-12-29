@@ -89,7 +89,8 @@ attente.
 
 ## Sécurité
 
-- Aucun secret n'est nécessaire : le modèle est public.
+- L'application n'a besoin d'aucun secret : le modèle est public. Seul le workflow de déploiement
+  utilise un jeton, rangé dans les secrets GitHub.
 - Le texte saisi est échappé avant d'être inséré dans la page.
 - La taille d'un texte et celle d'un lot sont limitées.
 - Les poids sont au format pickle. PyTorch 2.6 et les versions suivantes les lisent par défaut en
