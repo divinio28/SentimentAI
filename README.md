@@ -89,8 +89,8 @@ Il faut Python 3.11 ou 3.12, environ 4 Go de mémoire libre et une connexion Int
 lancement, pour télécharger le modèle (1,1 Go).
 
 ```bash
-git clone https://github.com/VOTRE_COMPTE/sentiment-ai.git
-cd sentiment-ai
+git clone https://github.com/divinio28/SentimentAI.git
+cd SentimentAI
 python -m venv .venv
 source .venv/bin/activate        # Windows : .venv\Scripts\activate
 pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cpu
@@ -201,9 +201,16 @@ python -m scripts.evaluate
 ```
 
 Le script calcule l'exactitude et le macro-F1 sur le jeu de test public UMSAB, soit 870 tweets par
-langue, et enregistre `reports/evaluation.md`. Les scores publiés par les auteurs figurent dans
-[docs/methodology.md](docs/methodology.md) ; ils ne doivent pas être présentés comme des mesures
-faites par ce projet.
+langue, et enregistre `reports/evaluation.md`. Résultats mesurés le 29 décembre 2026 dans GitHub
+Actions, en pourcentage :
+
+| Langue | Textes | Exactitude | Macro-F1 | F1 négatif | F1 neutre | F1 positif |
+|---|---|---|---|---|---|---|
+| Français | 870 | 73,91 | 73,70 | 80,92 | 69,30 | 70,88 |
+| Anglais | 870 | 73,22 | 73,01 | 78,95 | 63,23 | 76,84 |
+
+L'analyse de ces résultats et les scores publiés par les auteurs figurent dans
+[docs/methodology.md](docs/methodology.md).
 
 ## Déploiement
 

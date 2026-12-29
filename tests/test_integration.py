@@ -12,6 +12,10 @@ from src.predictor import SentimentPredictor
 
 pytestmark = pytest.mark.integration
 
+# Erreur réelle du modèle, documentée dans docs/methodology.md : il répond « positive » (0,55).
+# L'exemple reste dans la démonstration, car il illustre une limite connue.
+KNOWN_MODEL_ERRORS = {"Je suis allé à l'université aujourd'hui."}
+
 
 @pytest.fixture(scope="module")
 def real_predictor():
@@ -35,4 +39,6 @@ def test_scores_match_the_official_model_card(real_predictor):
 def test_demo_examples(real_predictor, text, expected):
     prediction = real_predictor.predict(text)
     print(f"\n{prediction.sentiment:<9} {prediction.confidence:.4f}  {text}")
+    if text in KNOWN_MODEL_ERRORS:
+        pytest.xfail(f"erreur connue du modèle : {prediction.sentiment} au lieu de {expected}")
     assert prediction.sentiment == expected

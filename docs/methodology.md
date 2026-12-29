@@ -106,17 +106,51 @@ Macro-F1 moyen sur trois entraînements, en configuration multilingue :
 Source : Barbieri et al., LREC 2022. Ces valeurs décrivent la méthode des auteurs. Elles **n'ont pas
 été mesurées par ce projet** et peuvent différer légèrement de celles du modèle publié.
 
-### Reproduire la mesure
+### Résultats mesurés par ce projet
 
-`python -m scripts.evaluate` évalue le modèle réellement déployé sur les mêmes textes de test. Ce
-sont ces résultats qu'il faut présenter comme ceux du projet.
+Mesure du 29 décembre 2026 dans GitHub Actions, avec `python -m scripts.evaluate`, sur le modèle et
+la révision utilisés par l'application. Valeurs en pourcentage :
+
+| Langue | Textes | Exactitude | Macro-F1 | F1 négatif | F1 neutre | F1 positif |
+|---|---|---|---|---|---|---|
+| Français | 870 | 73,91 | 73,70 | 80,92 | 69,30 | 70,88 |
+| Anglais | 870 | 73,22 | 73,01 | 78,95 | 63,23 | 76,84 |
+
+Trois observations :
+
+- Les performances sont proches dans les deux langues, et nettement supérieures au hasard (33 %).
+- La classe négative est la mieux reconnue. La classe neutre est la plus faible en français comme en
+  anglais.
+- Les scores dépassent légèrement ceux de l'article. La comparaison reste indicative : l'article
+  donne une moyenne de trois entraînements, alors que cette mesure porte sur un seul modèle publié.
+
+### Vérification de l'intégration
+
+Pour « Good night 😊 », l'application retrouve les probabilités publiées sur la fiche du modèle
+(positif 0,7673, neutre 0,2015, négatif 0,0313) à 0,005 près. Le prétraitement et la tokenisation
+sont donc conformes à ceux des auteurs sur cet exemple.
+
+### Exemples de démonstration
+
+| Texte | Attendu | Prédit | Confiance |
+|---|---|---|---|
+| J'adore cette application, elle est vraiment excellente ! | positif | positif | 0,9573 |
+| **Je suis allé à l'université aujourd'hui.** | **neutre** | **positif** | **0,5489** |
+| Ce service est vraiment mauvais. | négatif | négatif | 0,9664 |
+| What a wonderful day, I am so happy 😊 | positif | positif | 0,9496 |
+| The meeting starts at 3 pm in room 12. | neutre | neutre | 0,8130 |
+| I am very disappointed, nothing works. | négatif | négatif | 0,9546 |
+
+Le deuxième exemple est une erreur du modèle. Elle est cohérente avec la faiblesse mesurée sur la
+classe neutre, et la confiance de 0,55 signale une hésitation. L'exemple est conservé dans
+l'interface pour montrer cette limite, et le test d'intégration le déclare comme erreur connue.
 
 ## 8. Limites et biais
 
 - **Domaine.** Le modèle a vu surtout des tweets : phrases courtes, langage familier, emojis. Les
   résultats sur des avis longs ou des textes professionnels peuvent être moins bons.
-- **Erreurs fréquentes.** Avec un macro-F1 proche de 70 %, il faut s'attendre à près d'une erreur sur
-  trois sur ce type de tweets.
+- **Erreurs fréquentes.** Avec une exactitude proche de 74 %, il faut s'attendre à environ une erreur
+  sur quatre sur ce type de tweets, surtout pour les textes neutres.
 - **Langage figuré.** L'ironie et le sarcasme exigent souvent un contexte absent du texte.
 - **Sentiments mêlés.** « Bon produit, livraison catastrophique » reçoit une seule classe.
 - **Subjectivité.** Des annotateurs humains ne sont pas toujours d'accord, surtout sur le neutre.

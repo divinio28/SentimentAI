@@ -1,14 +1,15 @@
 # Publication et déploiement
 
-Dans les commandes, remplacez `VOTRE_COMPTE` par votre identifiant.
+Dans les commandes, remplacez `VOTRE_COMPTE` par votre identifiant Hugging Face.
 
 ## 1. Publier sur GitHub
 
-Créez un dépôt public vide nommé `sentiment-ai`, puis :
+Le code est publié sur <https://github.com/divinio28/SentimentAI>. Pour envoyer une modification :
 
 ```bash
-git remote add origin https://github.com/VOTRE_COMPTE/sentiment-ai.git
-git push -u origin main
+git add .
+git commit -m "Décrire la modification"
+git push
 ```
 
 L'onglet **Actions** lance deux tâches. La première exécute le lint et les tests hors ligne. La
@@ -43,7 +44,7 @@ fichier du projet.
 ```bash
 pip install -U huggingface_hub
 hf auth login
-git clone https://github.com/VOTRE_COMPTE/sentiment-ai.git sentiment-ai-space
+git clone https://github.com/divinio28/SentimentAI.git sentiment-ai-space
 hf upload VOTRE_COMPTE/sentiment-ai sentiment-ai-space . --repo-type space
 ```
 
