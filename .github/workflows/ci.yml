@@ -31,6 +31,44 @@ jobs:
       - run: ruff format --check .
       - run: pytest
 
+  docker:
+    name: Image Docker
+    runs-on: ubuntu-latest
+    needs: tests
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t sentiment-ai .
+      - run: docker run -d --name sentiment-ai -p 7860:7860 sentiment-ai
+      - name: Vérifier que la page répond
+        run: |
+          # Le premier démarrage télécharge le modèle : on attend jusqu'à 10 minutes.
+          for attempt in $(seq 1 120); do
+            if curl --fail --silent --max-time 5 --output page.html http://127.0.0.1:7860/; then
+              grep -q "SentimentAI" page.html
+              echo "La page répond."
+              exit 0
+            fi
+            if [ "$(docker inspect --format '{{.State.Running}}' sentiment-ai)" != "true" ]; then
+              echo "::error::Le conteneur s'est arrêté avant de répondre."
+              exit 1
+            fi
+            sleep 5
+          done
+          echo "::error::La page n'a pas répondu dans le délai."
+          exit 1
+      - name: Vérifier que le modèle est chargé
+        run: |
+          # La page répond même sans modèle : model_info dit s'il est réellement chargé.
+          url=http://127.0.0.1:7860/gradio_api/call
+          event_id=$(curl --fail --silent --max-time 30 -X POST "$url/v2/model_info" \
+            -H "Content-Type: application/json" -d '{}' | jq -r .event_id)
+          curl --fail --silent --no-buffer --max-time 60 "$url/model_info/$event_id" | tee info.txt
+          grep -Eq '"available": ?true' info.txt
+      - name: Journaux du conteneur
+        if: always()
+        run: docker logs sentiment-ai
+
   real-model:
     name: Vrai modèle, prédictions et évaluation
     runs-on: ubuntu-latest
