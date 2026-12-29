@@ -1,0 +1,49 @@
+name: Déploiement sur Hugging Face Spaces
+
+# Lancement manuel uniquement : onglet Actions, puis « Run workflow ».
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-space
+
+jobs:
+  deploy:
+    name: Envoyer le dépôt vers le Space
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HF_SPACE: ${{ vars.HF_SPACE }}
+    steps:
+      - name: Vérifier la configuration
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          missing=0
+          if [ -z "$HF_TOKEN" ]; then
+            echo "::error::Secret HF_TOKEN absent. Ajoutez un jeton Hugging Face en écriture dans Settings > Secrets and variables > Actions > Secrets (voir docs/deployment.md)."
+            missing=1
+          fi
+          if [ -z "$HF_SPACE" ]; then
+            echo "::error::Variable HF_SPACE absente. Ajoutez le nom du Space (compte/nom) dans Settings > Secrets and variables > Actions > Variables (voir docs/deployment.md)."
+            missing=1
+          elif ! [[ "$HF_SPACE" =~ ^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$ ]]; then
+            echo "::error::La variable HF_SPACE doit avoir la forme compte/nom."
+            missing=1
+          fi
+          exit "$missing"
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install huggingface_hub==2.8.0
+      - name: Envoyer les fichiers
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          hf upload "$HF_SPACE" . . --repo-type space \
+            --exclude ".github/*" \
+            --commit-message "Déploiement du commit ${GITHUB_SHA::7}"
