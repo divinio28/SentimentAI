@@ -24,6 +24,21 @@ Projet final de Master 1 Informatique.
 Pour un texte donné, SentimentAI renvoie une classe (`negative`, `neutral` ou `positive`), un score
 de confiance et la probabilité de chaque classe. Tous les résultats proviennent d'un modèle
 Transformer préentraîné ; aucune règle conditionnelle ne le remplace.
+## Démarrage rapide
+
+**Dans le navigateur, sans rien installer** (compte GitHub nécessaire) :
+[ouvrir le projet dans Codespaces](https://codespaces.new/divinio28/SentimentAI), puis coller dans le terminal :
+
+```bash
+pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements.txt
+python app.py
+```
+
+Quand la notification du port 7860 apparaît, cliquer sur **Open in Browser**.
+Le premier lancement télécharge le modèle (1,1 Go) et prend quelques minutes.
+
+**Sur un ordinateur** : voir la section [Installation](#installation).
 
 ## Problématique
 
