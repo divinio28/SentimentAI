@@ -6,12 +6,12 @@ ou anglais quelle que soit la langue affichée.
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Final
 
-DEFAULT_LANGUAGE = "fr"
-LANGUAGE_CHOICES: list[tuple[str, str]] = [("Français", "fr"), ("English", "en")]
+DEFAULT_LANGUAGE: Final = "fr"
+LANGUAGE_CHOICES: Final[list[tuple[str, str]]] = [("Français", "fr"), ("English", "en")]
 
-TRANSLATIONS: dict[str, dict[str, str]] = {
+TRANSLATIONS: Final[dict[str, dict[str, str]]] = {
     "fr": {
         "tagline": "Analyse automatique des sentiments dans les textes français et anglais.",
         "language_label": "Langue de l'interface",
@@ -184,7 +184,7 @@ Do not use these results to make a decision about a person.
 }
 
 # (texte, classe attendue par un lecteur humain) : aucun résultat n'est enregistré ici.
-EXAMPLES: list[tuple[str, str]] = [
+EXAMPLES: Final[list[tuple[str, str]]] = [
     ("J'adore cette application, elle est vraiment excellente !", "positive"),
     ("Je suis allé à l'université aujourd'hui.", "neutral"),
     ("Ce service est vraiment mauvais.", "negative"),
